@@ -48,10 +48,16 @@
   },
   "reviews": {
     "rating": 4.8,
-    "count": 113,
+    "count": 117,
     "url": "https://www.google.com/maps/place/?q=place_id:ChIJq_OXztzTxUcRKp8nM5EFAqw",
     "writeUrl": "https://search.google.com/local/writereview?placeid=ChIJq_OXztzTxUcRKp8nM5EFAqw",
-    "asOf": "november 2026"
+    "asOf": "december 2026",
+    "quotes": [
+      {"text": "Mooi salon, ruik lekker binnen, massage echt goed, samen met mijn vrouw duo massage genomen, echt aanraden!", "name": "Sam J.", "when": "november 2026"},
+      {"text": "Vandaag een duo massage met dochter. Hele fijne mensen, hotstone was ook erg lekker, kom zeker vaker terug", "name": "Memadj", "when": "juli 2026"},
+      {"text": "Ik ben hier al een paar keer geweest en ik vind het nog steeds geweldig hoe ze hun werk doen. Daarom raad ik deze salon zeker aan!", "name": "Alex T.", "when": "september 2026"},
+      {"text": "Massage echt professioneel, klanten vriendelijk, heel aardig en lief mensen, ik kom zeker terug!", "name": "Justin R.", "when": "november 2026"}
+    ]
   },
   "faq": [
     {

@@ -270,6 +270,16 @@ p,li{text-wrap:pretty}
 .reviews-copy p{margin-top:14px;color:var(--on-dark-2);max-width:48ch}
 .reviews-copy .btn-row{margin-top:28px}
 @media (min-width:860px){.reviews{grid-template-columns:auto 1fr;gap:80px}}
+.quotes{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:16px;grid-column:1/-1}
+.quotes figure{margin:0;height:100%;display:flex;flex-direction:column;gap:18px;padding:clamp(22px,3vw,30px);border:1px solid rgba(246,241,230,.16);border-radius:var(--radius);background:rgba(255,255,255,.035)}
+.quotes blockquote{margin:0;flex:1}
+.quotes blockquote p{font:400 clamp(1.15rem,1rem + .4vw,1.35rem)/1.45 var(--display);color:var(--on-dark);text-wrap:pretty}
+.quotes blockquote p::before{content:"\201C"}
+.quotes blockquote p::after{content:"\201D"}
+.quotes figcaption{font:600 .9rem/1.3 var(--text);color:var(--on-dark)}
+.quotes figcaption span{font-weight:400;color:var(--on-dark-2)}
+@media (min-width:700px){.quotes{grid-template-columns:1fr 1fr}}
+@media (min-width:1100px){.quotes{grid-template-columns:repeat(4,1fr)}}
 
 /* ---------- FAQ */
 .faq-grid{display:grid;gap:28px}
