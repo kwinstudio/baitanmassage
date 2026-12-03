@@ -50,38 +50,34 @@
     "rating": 4.8,
     "count": 117,
     "url": "https://www.google.com/maps/place/?q=place_id:ChIJq_OXztzTxUcRKp8nM5EFAqw",
+    "readUrl": "https://www.google.com/maps/place/Baitan+Thai+Massage/@51.936481,4.6012898,17z/data=!4m8!3m7!1s0x47c5d3dcce97f3ab:0xac02059133279f2a!8m2!3d51.936481!4d4.6012898!9m1!1b1!16s%2Fg%2F11v3fpws1k",
     "writeUrl": "https://search.google.com/local/writereview?placeid=ChIJq_OXztzTxUcRKp8nM5EFAqw",
     "asOf": "december 2026",
     "quotes": [
           {
                 "text": "Mooi salon, ruik lekker binnen, massage echt goed, samen met mijn vrouw duo massage genomen, echt aanraden!",
                 "name": "Sam J.",
-                "when": "november 2026",
-                "url": "https://www.google.com/maps/contrib/105525403763532007999/reviews"
+                "when": "november 2026"
           },
           {
                 "text": "Massage echt professioneel, klanten vriendelijk, heel aardig en lief mensen, ik kom zeker terug!",
                 "name": "Justin R.",
-                "when": "november 2026",
-                "url": "https://www.google.com/maps/contrib/104558568625625847783/reviews"
+                "when": "november 2026"
           },
           {
                 "text": "Heel netjes salon en massage heel erg goed, zeker aanraden!",
                 "name": "P. P.",
-                "when": "november 2026",
-                "url": "https://www.google.com/maps/contrib/101194992896760941320/reviews"
+                "when": "november 2026"
           },
           {
                 "text": "Altijd hele vriendelijke personeel en goed in wat ze doen. Omdat ik vaak klachten heb aan mijn rug en schouders, doordat ik zittend werk, heb ik wel een medium tot harde pressure nodig voor massages. Dat doen ze hier altijd goed. Een aanrader voor anderen in Capelle en omstreken.",
                 "name": "Ferinio A.",
-                "when": "november 2026",
-                "url": "https://www.google.com/maps/contrib/112604265557740917557/reviews"
+                "when": "november 2026"
           },
           {
                 "text": "Salon is heel mooi van binnen en massage wordt professioneel uitgevoerd.",
                 "name": "Ammy P.",
-                "when": "november 2026",
-                "url": "https://www.google.com/maps/contrib/102995291613541985042/reviews"
+                "when": "november 2026"
           }
     ]
   },

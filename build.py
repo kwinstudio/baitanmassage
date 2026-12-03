@@ -46,6 +46,7 @@ SITE = {
     "maps_url": _site.get("reviews", {}).get("url", ""),
     "map_embed_url": _site.get("contact", {}).get("mapEmbedUrl", ""),
     "review_write_url": _site.get("reviews", {}).get("writeUrl", ""),
+    "review_read_url": _site.get("reviews", {}).get("readUrl", "") or _site.get("reviews", {}).get("url", ""),
     "rating": f"{float(_rating):.1f}".replace(".", ","),
     "review_count": int(_site.get("reviews", {}).get("count", 0)),
     "review_as_of": _site.get("reviews", {}).get("asOf", ""),
@@ -688,7 +689,7 @@ def review_quotes():
         f'<blockquote><p>{E(q["text"])}</p></blockquote>'
         f'<figcaption><span class="quote-name">{E(q["name"])}</span>'
         f'<span class="quote-meta">Google-review · {E(q["when"])}</span>'
-        + (f'<a class="quote-link" {ext(q["url"])}>Bekijk op Google<span class="sr-only"> (review van {E(q["name"])})</span></a>' if q.get("url") else "")
+        + (f'<a class="quote-link" {ext(SITE["review_read_url"])}>Bekijk op Google<span class="sr-only"> (alle reviews van Baitan)</span></a>' if SITE.get("review_read_url") else "")
         + '</figcaption></figure></li>'
         for q in qs)
     nav = ('<div class="quotes-nav" hidden>'
@@ -993,7 +994,7 @@ def page_home():
         <h2 id="reviews-title">Gemiddeld {SITE['rating']} uit 5 op Google</h2>
         <p>Op basis van {SITE['review_count']} Google-reviews (stand {SITE['review_as_of']}).</p>
         <div class="btn-row">
-          <a class="btn btn-light" {ext(SITE['maps_url'])}>Lees de reviews</a>
+          <a class="btn btn-light" {ext(SITE['review_read_url'])}>Lees de reviews</a>
           <a class="btn btn-ghost-light" {ext(SITE['review_write_url'])}>Schrijf een review</a>
         </div>
       </div>
