@@ -259,4 +259,25 @@
     q('[data-quiz-restart]')?.addEventListener('click', () => { reset(); $('.quiz-option', steps[0])?.focus({ preventScroll: true }); });
     reset();
   }
+
+  // Review-carrousel: pijlknoppen op grotere schermen, swipen op mobiel
+  const quotes = document.querySelector('.quotes');
+  const qnav = document.querySelector('.quotes-nav');
+  if (quotes && qnav) {
+    const [prev, next] = qnav.querySelectorAll('.quotes-btn');
+    const step = () => (quotes.querySelector('.quote')?.getBoundingClientRect().width || 300) + 16;
+    const sync = () => {
+      const max = quotes.scrollWidth - quotes.clientWidth;
+      qnav.hidden = max < 4 || !window.matchMedia('(min-width: 860px)').matches;
+      prev.disabled = quotes.scrollLeft < 4;
+      next.disabled = quotes.scrollLeft > max - 4;
+    };
+    qnav.addEventListener('click', (e) => {
+      const b = e.target.closest('.quotes-btn');
+      if (b) quotes.scrollBy({ left: step() * +b.dataset.dir, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+    quotes.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  }
 })();
