@@ -37,6 +37,7 @@ SITE = {
     "region": "Zuid-Holland",
     "kvk": _site.get("kvk", ""),
     "btw": _site.get("btw", ""),
+    "instagram_url": _site.get("instagramUrl", ""),
     "booking_url": _site.get("booking", {}).get("salonizedBookingUrl") or "https://baitan-thai-massage.salonized.com/services",
     "whatsapp_url": _wa,
     "whatsapp_gift_url": _wa + "?text=" + "Hallo%20Baitan%2C%20ik%20wil%20graag%20informatie%20over%20een%20cadeaubon.",
@@ -385,6 +386,7 @@ def footer():
           <a href="tel:{SITE['phone_href']}">{SITE['phone_display']}</a>
           <a href="mailto:{SITE['email']}">{SITE['email']}</a>
           <a {ext(SITE['whatsapp_question_url'])}>WhatsApp</a>
+          {f"<a {ext(SITE['instagram_url'])}>Instagram</a>" if SITE['instagram_url'] else ''}
         </address>
       </div>
       <div>
@@ -577,6 +579,7 @@ def llms_txt():
          f"- Adres: {SITE['street']}, {SITE['postal']} {SITE['city']}",
          f"- Telefoon en WhatsApp: {SITE['phone_display']}",
          f"- E-mail: {SITE['email']}",
+         f"- Instagram: {SITE['instagram_url']}" if SITE.get('instagram_url') else None,
          "- Openingstijden: " + "; ".join(f"{h['label'].lower()} {h['opens']}–{h['closes']}" for h in HOURS),
          f"- Online boeken (Salonized): {BOOK_URL}",
          "- Betalen: pin of contant in de salon. Alle prijzen inclusief btw.",
@@ -780,7 +783,7 @@ def business_schema():
         "name": SITE["name"],
         "url": DOMAIN + "/",
         "logo": {"@type": "ImageObject", "url": f"{DOMAIN}/logo/baitan-logo.png", "width": 600, "height": 815},
-        "image": [f"{DOMAIN}/og-image.jpg", f"{DOMAIN}/assets/images/thaise-massage-capelle-aan-den-ijssel.webp"],
+        "image": [f"{DOMAIN}/og-image.jpg", f"{DOMAIN}/assets/images/thaise-massage-capelle-aan-den-ijssel.webp"] + [f"{DOMAIN}/assets/images/{n}.webp" for n, _ in SALON_PHOTOS],
         "description": "Thaise massagesalon aan het Hollandsch Diep in Capelle aan den IJssel. Thaise massage, aromatherapie, sportmassage, hot stone, body scrub en duo-massage.",
         "telephone": SITE["phone_href"],
         "email": SITE["email"],
@@ -797,7 +800,7 @@ def business_schema():
         },
         "hasMap": SITE["maps_url"],
         "geo": {"@type": "GeoCoordinates", "latitude": GEO[0], "longitude": GEO[1]},
-        "sameAs": [x for x in [SITE["maps_url"], SITE["booking_url"]] if x],
+        "sameAs": [x for x in [SITE["maps_url"], SITE.get("instagram_url"), SITE["booking_url"]] if x],
         "containedInPlace": {"@type": "Place", "name": f"{NEIGHBOURHOOD}, {SITE['city']}"},
         "areaServed": [{"@type": "City", "name": c} for c in [SITE["city"]] + NEARBY],
         "openingHoursSpecification": [
