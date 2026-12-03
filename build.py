@@ -49,6 +49,7 @@ SITE = {
     "rating": f"{float(_rating):.1f}".replace(".", ","),
     "review_count": int(_site.get("reviews", {}).get("count", 0)),
     "review_as_of": _site.get("reviews", {}).get("asOf", ""),
+    "review_quotes": _site.get("reviews", {}).get("quotes", []),
     "google_verification": _site.get("seo", {}).get("googleSiteVerification", ""),
 }
 _op = _site.get("opening", {})
@@ -676,6 +677,24 @@ def reassure(light=False):
     return f'<p class="{cls}">{icon("check")}<span>Zelf je tijd kiezen · gratis annuleren tot 24 uur · betalen in de salon</span></p>'
 
 
+def review_quotes():
+    qs = SITE.get("review_quotes") or []
+    if not qs:
+        return ""
+    items = "".join(
+        f'<li class="quote"><figure><blockquote><p>{E(q["text"])}</p></blockquote>'
+        f'<figcaption><span class="quote-name">{E(q["name"])}</span>'
+        f'<span class="quote-meta">Google-review, {E(q["when"])}</span>'
+        + (f'<a class="quote-link" {ext(q["url"])}>Bekijk op Google<span class="sr-only"> (review van {E(q["name"])})</span></a>' if q.get("url") else "")
+        + '</figcaption></figure></li>'
+        for q in qs)
+    nav = ('<div class="quotes-nav" hidden>'
+           '<button type="button" class="quotes-btn" data-dir="-1" aria-label="Vorige review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>'
+           '<button type="button" class="quotes-btn" data-dir="1" aria-label="Volgende review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>')
+    return (f'<div class="quotes-wrap"><div class="quotes-head"><h3 class="quotes-title">Nieuwste reviews</h3>{nav}</div>'
+            f'<ul class="quotes" aria-label="Nieuwste Google-reviews" tabindex="0">{items}</ul></div>')
+
+
 def proof(light=False):
     """Sociale bewijskracht naast de boekknop: echte Google-score."""
     cls = "proof proof-light" if light else "proof"
@@ -975,6 +994,7 @@ def page_home():
           <a class="btn btn-ghost-light" {ext(SITE['review_write_url'])}>Schrijf een review</a>
         </div>
       </div>
+      {review_quotes()}
     </div>
   </section>
 
@@ -1271,7 +1291,7 @@ def page_legal(kind):
             ("Aansprakelijkheid", ["Laat waardevolle spullen bij voorkeur thuis. Baitan is niet aansprakelijk voor verlies, diefstal of beschadiging van persoonlijke eigendommen, tenzij dit het gevolg is van opzet of grove nalatigheid van Baitan of haar medewerkers.", "Is Baitan voor andere schade aansprakelijk, dan is die aansprakelijkheid beperkt tot het bedrag dat de aansprakelijkheidsverzekering uitkeert, of als de verzekering niet uitkeert, tot het bedrag van de geboekte behandeling. Deze beperking geldt niet bij opzet of grove nalatigheid en niet bij letselschade."]),
             ("Cadeaubonnen", ["Een cadeaubon is minimaal 2 jaar geldig vanaf de datum van aankoop. De uiterste datum staat op de bon. Cadeaubonnen zijn niet inwisselbaar voor geld."]),
             ("Overmacht", ["Moet Baitan een afspraak annuleren of verzetten door ziekte, een storing of een andere onvoorziene omstandigheid, dan laten we je dat zo snel mogelijk weten. Je kiest dan zelf: een nieuwe afspraak of volledige terugbetaling van wat je al hebt betaald."]),
-            ("Reviews", ["Het gemiddelde cijfer en het aantal reviews op deze website komen van Google. De reviews staan op Google en worden niet door Baitan gecontroleerd of geselecteerd."]),
+            ("Reviews", ["Het gemiddelde cijfer en het aantal reviews op deze website komen van Google. De reviews staan op Google en worden niet door Baitan gecontroleerd. Op de homepage tonen we de vijf nieuwste reviews, letterlijk overgenomen van Google met voornaam en maand; de beoordeling staat op Google en alle reviews, ook de kritische, zijn daar te lezen."]),
             ("Foto's op deze website", ["De foto bovenaan de homepage en de foto's van de ontvangst en de behandelkamers tonen de salon van Baitan. De overige foto's bij de behandelingen zijn kunstmatig gegenereerde sfeerbeelden; ze tonen niet de medewerkers van Baitan."]),
             ("Toepasselijk recht", ["Op de dienstverlening is Nederlands recht van toepassing."]),
         ]

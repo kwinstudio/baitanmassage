@@ -270,6 +270,30 @@ p,li{text-wrap:pretty}
 .reviews-copy p{margin-top:14px;color:var(--on-dark-2);max-width:48ch}
 .reviews-copy .btn-row{margin-top:28px}
 @media (min-width:860px){.reviews{grid-template-columns:auto 1fr;gap:80px}}
+.quotes-wrap{grid-column:1/-1;margin-top:16px;min-width:0}
+.quotes-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.quotes-title{font:600 .8rem/1.2 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark-2)}
+.quotes-nav{display:flex;gap:8px}
+.quotes-nav[hidden]{display:none}
+.quotes-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:999px;border:1px solid rgba(246,241,230,.35);background:transparent;color:var(--on-dark);cursor:pointer;transition:background-color .2s ease,border-color .2s ease,opacity .2s ease}
+.quotes-btn:hover{background:rgba(255,255,255,.08);border-color:var(--on-dark)}
+.quotes-btn:disabled{opacity:.35;cursor:default}
+.quotes-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.quotes{list-style:none;margin:0 calc(var(--gutter,16px) * -1);padding:0 var(--gutter,16px) 6px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter,16px);overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.quotes::-webkit-scrollbar{display:none}
+.quotes:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
+.quote{flex:0 0 86%;scroll-snap-align:start}
+.quotes figure{margin:0;height:100%;display:flex;flex-direction:column;gap:18px;padding:clamp(22px,3vw,30px);border:1px solid rgba(246,241,230,.16);border-radius:var(--radius);background:rgba(255,255,255,.035)}
+.quotes blockquote{margin:0;flex:1}
+.quotes blockquote p{font:400 clamp(1.1rem,1rem + .35vw,1.3rem)/1.45 var(--display);color:var(--on-dark);text-wrap:pretty;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;line-clamp:6;overflow:hidden}
+.quotes blockquote p::before{content:"\201C"}
+.quotes blockquote p::after{content:"\201D"}
+.quotes figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font:400 .9rem/1.35 var(--text);color:var(--on-dark-2)}
+.quote-name{flex-basis:100%;font-weight:600;color:var(--on-dark)}
+.quote-link{flex-basis:100%;margin-top:6px;color:var(--gold-soft);font-weight:600;text-underline-offset:3px;min-height:24px}
+.quote-link::after{content:" \2197"}
+@media (min-width:640px){.quote{flex-basis:calc((100% - 12px)/2)}}
+@media (min-width:860px){.quotes{margin:0;padding:0 0 6px;scroll-padding-inline:0;gap:16px}.quote{flex-basis:calc((100% - 32px)/3)}}
 
 /* ---------- FAQ */
 .faq-grid{display:grid;gap:28px}

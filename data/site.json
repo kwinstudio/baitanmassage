@@ -48,10 +48,42 @@
   },
   "reviews": {
     "rating": 4.8,
-    "count": 113,
+    "count": 117,
     "url": "https://www.google.com/maps/place/?q=place_id:ChIJq_OXztzTxUcRKp8nM5EFAqw",
     "writeUrl": "https://search.google.com/local/writereview?placeid=ChIJq_OXztzTxUcRKp8nM5EFAqw",
-    "asOf": "november 2026"
+    "asOf": "december 2026",
+    "quotes": [
+          {
+                "text": "Mooi salon, ruik lekker binnen, massage echt goed, samen met mijn vrouw duo massage genomen, echt aanraden!",
+                "name": "Sam J.",
+                "when": "november 2026",
+                "url": "https://www.google.com/maps/contrib/105525403763532007999/reviews"
+          },
+          {
+                "text": "Massage echt professioneel, klanten vriendelijk, heel aardig en lief mensen, ik kom zeker terug!",
+                "name": "Justin R.",
+                "when": "november 2026",
+                "url": "https://www.google.com/maps/contrib/104558568625625847783/reviews"
+          },
+          {
+                "text": "Heel netjes salon en massage heel erg goed, zeker aanraden!",
+                "name": "P. P.",
+                "when": "november 2026",
+                "url": "https://www.google.com/maps/contrib/101194992896760941320/reviews"
+          },
+          {
+                "text": "Altijd hele vriendelijke personeel en goed in wat ze doen. Omdat ik vaak klachten heb aan mijn rug en schouders, doordat ik zittend werk, heb ik wel een medium tot harde pressure nodig voor massages. Dat doen ze hier altijd goed. Een aanrader voor anderen in Capelle en omstreken.",
+                "name": "Ferinio A.",
+                "when": "november 2026",
+                "url": "https://www.google.com/maps/contrib/112604265557740917557/reviews"
+          },
+          {
+                "text": "Salon is heel mooi van binnen en massage wordt professioneel uitgevoerd.",
+                "name": "Ammy P.",
+                "when": "november 2026",
+                "url": "https://www.google.com/maps/contrib/102995291613541985042/reviews"
+          }
+    ]
   },
   "faq": [
     {
