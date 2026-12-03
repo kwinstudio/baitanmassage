@@ -681,10 +681,13 @@ def review_quotes():
     qs = SITE.get("review_quotes") or []
     if not qs:
         return ""
+    star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.3l-5.6 2.9 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>'
     items = "".join(
-        f'<li class="quote"><figure><blockquote><p>{E(q["text"])}</p></blockquote>'
+        f'<li class="quote"><figure>'
+        f'<span class="quote-stars" role="img" aria-label="5 van 5 sterren">{star * 5}</span>'
+        f'<blockquote><p>{E(q["text"])}</p></blockquote>'
         f'<figcaption><span class="quote-name">{E(q["name"])}</span>'
-        f'<span class="quote-meta">Google-review, {E(q["when"])}</span>'
+        f'<span class="quote-meta">Google-review · {E(q["when"])}</span>'
         + (f'<a class="quote-link" {ext(q["url"])}>Bekijk op Google<span class="sr-only"> (review van {E(q["name"])})</span></a>' if q.get("url") else "")
         + '</figcaption></figure></li>'
         for q in qs)
@@ -980,7 +983,7 @@ def page_home():
 
 {perks_section()}
 
-  <section class="section section-dark" id="reviews" aria-labelledby="reviews-title">
+  <section class="section section-dark section-reviews" id="reviews" aria-labelledby="reviews-title">
     <div class="wrap reviews">
       <div class="rating">
         <p class="rating-score" aria-hidden="true">{SITE['rating']}</p>
