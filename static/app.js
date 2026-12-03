@@ -265,7 +265,7 @@
   const qnav = document.querySelector('.quotes-nav');
   if (quotes && qnav) {
     const [prev, next] = qnav.querySelectorAll('.quotes-btn');
-    const step = () => (quotes.querySelector('.quote')?.getBoundingClientRect().width || 300) + 16;
+    const step = () => (quotes.querySelector('.quote')?.getBoundingClientRect().width || 300) + parseFloat(getComputedStyle(quotes).columnGap || 16);
     const sync = () => {
       const max = quotes.scrollWidth - quotes.clientWidth;
       qnav.hidden = max < 4 || !window.matchMedia('(min-width: 860px)').matches;
