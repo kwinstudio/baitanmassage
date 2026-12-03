@@ -289,7 +289,7 @@ p,li{text-wrap:pretty}
 .quotes blockquote p::before{content:"\201C"}
 .quotes blockquote p::after{content:"\201D"}
 .quotes figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font:400 .9rem/1.35 var(--text);color:var(--on-dark-2)}
-.quote-name{font-weight:600;color:var(--on-dark)}
+.quote-name{flex-basis:100%;font-weight:600;color:var(--on-dark)}
 .quote-link{flex-basis:100%;margin-top:6px;color:var(--gold-soft);font-weight:600;text-underline-offset:3px;min-height:24px}
 .quote-link::after{content:" \2197"}
 @media (min-width:640px){.quote{flex-basis:calc((100% - 12px)/2)}}
