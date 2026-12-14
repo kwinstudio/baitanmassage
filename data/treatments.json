@@ -208,6 +208,94 @@
     "showPage": true
   },
   {
+    "id": "cupping",
+    "name": "Deep tissue cupping",
+    "slug": "deep-tissue-cupping-capelle",
+    "availability": "Alleen op woensdag, vrijdag en zaterdag",
+    "description": "Stevige deep tissue massage, gecombineerd met cupping.",
+    "detailText": "Bij deep tissue cupping krijg je een stevige massage van de diepere spierlagen, gecombineerd met cupping. Daarbij worden cups met een licht vacuüm op je huid gezet en over je spieren bewogen.\n\nNa cupping kunnen er ronde, rode of paarse plekken op je huid te zien zijn. Die trekken meestal binnen enkele dagen weg. Vertel vooraf waar je spanning voelt en hoe stevig je het wilt. Deze wellnessbehandeling vervangt geen medische zorg.",
+    "seoTitle": "Deep tissue cupping Capelle aan den IJssel | Baitan",
+    "seoDescription": "Deep tissue cupping in Capelle aan den IJssel: stevige massage met cupping. Op woensdag, vrijdag en zaterdag, 60, 90 of 120 minuten, vanaf €75.",
+    "image": "/assets/images/deep-tissue-cupping-glazen-cups.webp",
+    "imageAlt": "Glazen cups op de rug tijdens een cuppingbehandeling",
+    "active": true,
+    "durations": [
+      {
+        "minutes": 60,
+        "price": 75
+      },
+      {
+        "minutes": 90,
+        "price": 115
+      },
+      {
+        "minutes": 120,
+        "price": 145
+      }
+    ],
+    "lead": "Deep tissue cupping: een stevige massage van de diepere spierlagen, gecombineerd met cupping.",
+    "steps": [
+      {
+        "title": "Even afstemmen",
+        "text": "Jij zegt waar de nadruk mag liggen en hoe stevig."
+      },
+      {
+        "title": "Massage en cupping",
+        "text": "Diepe massage, afgewisseld met cups op je spieren."
+      },
+      {
+        "title": "Woensdag, vrijdag of zaterdag",
+        "text": "60, 90 of 120 minuten."
+      }
+    ],
+    "h1": "Deep tissue cupping in Capelle aan den IJssel",
+    "showPage": true
+  },
+  {
+    "id": "guasha",
+    "name": "Deep tissue gua sha",
+    "slug": "deep-tissue-gua-sha-capelle",
+    "availability": "Alleen op woensdag, vrijdag en zaterdag",
+    "description": "Stevige deep tissue massage, gecombineerd met gua sha.",
+    "detailText": "Bij deep tissue gua sha krijg je een stevige massage van de diepere spierlagen, gecombineerd met gua sha. Daarbij strijkt je behandelaar met een gladde, platte schraper en olie in lange halen over je huid.\n\nNa gua sha kan je huid tijdelijk rood of gevlekt zijn. Dat trekt meestal binnen enkele dagen weg. Vertel vooraf waar je spanning voelt en hoe stevig je het wilt. Deze wellnessbehandeling vervangt geen medische zorg.",
+    "seoTitle": "Deep tissue gua sha Capelle aan den IJssel | Baitan",
+    "seoDescription": "Deep tissue gua sha in Capelle aan den IJssel: stevige massage met gua sha. Op woensdag, vrijdag en zaterdag, 60, 90 of 120 minuten, vanaf €75.",
+    "image": "/assets/images/deep-tissue-gua-sha-houten-schraper.webp",
+    "imageAlt": "Behandelaar strijkt met een houten gua sha-schraper over een ingeolied been",
+    "active": true,
+    "durations": [
+      {
+        "minutes": 60,
+        "price": 75
+      },
+      {
+        "minutes": 90,
+        "price": 115
+      },
+      {
+        "minutes": 120,
+        "price": 145
+      }
+    ],
+    "lead": "Deep tissue gua sha: een stevige massage van de diepere spierlagen, gecombineerd met gua sha.",
+    "steps": [
+      {
+        "title": "Even afstemmen",
+        "text": "Jij zegt waar de nadruk mag liggen en hoe stevig."
+      },
+      {
+        "title": "Massage en gua sha",
+        "text": "Diepe massage, afgewisseld met lange halen met de schraper."
+      },
+      {
+        "title": "Woensdag, vrijdag of zaterdag",
+        "text": "60, 90 of 120 minuten."
+      }
+    ],
+    "h1": "Deep tissue gua sha in Capelle aan den IJssel",
+    "showPage": true
+  },
+  {
     "id": "duo",
     "name": "Duo-massage",
     "slug": "duo-massage-capelle",

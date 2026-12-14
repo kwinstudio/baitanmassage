@@ -149,6 +149,7 @@ content:
       - {name: active, label: Tonen op website, type: boolean}
       - {name: showPage, label: Eigen pagina, type: boolean, description: 'Uit = alleen in de prijslijst, zonder eigen pagina.'}
       - {name: description, label: Korte omschrijving (in de lijst), type: text}
+      - {name: availability, label: Beschikbaarheid (optioneel), type: string, description: 'Bijvoorbeeld: Alleen op woensdag, vrijdag en zaterdag. Leeg = elke dag.'}
       - {name: h1, label: Titel op de eigen pagina, type: string}
       - {name: lead, label: Introductie op de eigen pagina, type: text}
       - {name: detailText, label: Uitgebreide behandeltekst, type: text, description: 'Laat een lege regel tussen alinea''s.'}
