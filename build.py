@@ -72,6 +72,7 @@ for _t in _treat:
         "slug": _t["slug"],
         "page": _t.get("showPage", True),
         "short": _t.get("description", ""),
+        "availability": (_t.get("availability") or "").strip().rstrip("."),
         "image": Path(_t.get("image", "/assets/images/thaise-massage-capelle-aan-den-ijssel.webp")).stem,
         "alt": _t.get("imageAlt", _t["name"]),
         "durations": [d["minutes"] for d in _d],
@@ -501,7 +502,7 @@ def price_table(rows=None, caption="Prijzen per behandeling", show_duo=True, lin
             duo = (f'<span class="duo">{book_link(t["sid_duo"][i], "duo " + euro(t["duo"][i]), t["name"] + " duo " + str(d) + " minuten")}</span>'
                    if (show_duo and t["duo"] and t["duo"][i]) else "")
             cells.append(f'<td><span class="solo">{book_link(t["sid"][i], euro(t["solo"][i]), t["name"] + " " + str(d) + " minuten")}</span>{duo}</td>')
-        body.append(f'<tr><th scope="row">{name}</th>{"".join(cells)}</tr>')
+        body.append(f'<tr><th scope="row">{name}{avail_note(t)}</th>{"".join(cells)}</tr>')
     return f"""<div class="table-scroll"><table class="price-table">
 <caption class="sr-only">{caption}</caption>
 <thead><tr><th scope="col">Behandeling</th>{head_cells}</tr></thead>
@@ -524,6 +525,13 @@ def duo_table():
 <tbody>{"".join(body)}</tbody></table></div>"""
 
 
+def avail_note(t, tag="span"):
+    """Korte regel voor behandelingen die niet elke dag te boeken zijn."""
+    if not t.get("availability"):
+        return ""
+    return f'<{tag} class="avail-note">{icon("clock")}{E(t["availability"])}</{tag}>'
+
+
 def treatment_rows(items, heading_level="h3"):
     out = []
     for t in items:
@@ -535,7 +543,7 @@ def treatment_rows(items, heading_level="h3"):
     <span class="treatment-media">{picture(t['image'], t['alt'], sizes="(min-width: 760px) 150px, 88px")}</span>
     <span class="treatment-body">
       <{heading_level} class="treatment-name">{t['name']}</{heading_level}>
-      <span class="treatment-text">{t['short']}</span>
+      <span class="treatment-text">{t['short']}{avail_note(t)}</span>
     </span>
     <span class="treatment-price"><small>{prefix}</small>{euro(price_from(t))}</span>
     <span class="treatment-go" aria-hidden="true">{icon('arrow')}</span>
@@ -594,7 +602,9 @@ def llms_txt():
     for t in TREATMENTS:
         url = f"{DOMAIN}/{t['slug']}" if t["page"] else f"{DOMAIN}/prijzen"
         if t["solo"]:
-            L.append(f"- [{t['name']}]({url}): €{' / €'.join(map(str, t['solo']))} per persoon; duo €{' / €'.join(map(str, t['duo']))} voor twee. {t['short']}")
+            duo_txt = f"; duo €{' / €'.join(map(str, t['duo']))} voor twee" if (t['duo'] and all(t['duo'])) else ""
+            avail_txt = f" {t['availability']}." if t['availability'] else ""
+            L.append(f"- [{t['name']}]({url}): €{' / €'.join(map(str, t['solo']))} per persoon{duo_txt}. {t['short']}{avail_txt}")
         else:
             L.append(f"- [{t['name']}]({url}): voor twee personen samen, vanaf €{min(t['duo'])}. {t['short']}")
     L += ["", "## Pagina's",
@@ -807,7 +817,7 @@ def business_schema():
         "url": DOMAIN + "/",
         "logo": {"@type": "ImageObject", "url": f"{DOMAIN}/logo/baitan-logo.png", "width": 600, "height": 815},
         "image": [f"{DOMAIN}/og-image.jpg", f"{DOMAIN}/assets/images/thaise-massage-capelle-aan-den-ijssel.webp"] + [f"{DOMAIN}/assets/images/{n}.webp" for n, _ in SALON_PHOTOS],
-        "description": "Thaise massagesalon aan het Hollandsch Diep in Capelle aan den IJssel. Thaise massage, aromatherapie, sportmassage, hot stone, body scrub en duo-massage.",
+        "description": "Thaise massagesalon aan het Hollandsch Diep in Capelle aan den IJssel. Thaise massage, aromatherapie, sportmassage, hot stone, body scrub, deep tissue cupping, deep tissue gua sha en duo-massage.",
         "telephone": SITE["phone_href"],
         "email": SITE["email"],
         "priceRange": f"€{min(p for x in TREATMENTS for p in (x['solo'] or []) if p)} – €{max(p for x in TREATMENTS for p in (x['duo'] or []) if p)}",
@@ -914,7 +924,7 @@ def page_home():
     <div class="wrap">
       <div class="section-head">
         <h2 id="behandelingen-title">Kies je massage</h2>
-        <p>Elke behandeling duurt 60, 90 of 120 minuten, alleen of als duo-massage.</p>
+        <p>Elke behandeling duurt 60, 90 of 120 minuten. De meeste kun je ook als duo-massage boeken.</p>
       </div>
       {treatment_rows(TREATMENTS)}
     </div>
@@ -1061,8 +1071,13 @@ def page_treatment(t):
     others = [o for o in TREATMENTS if o["id"] != t["id"]]
     is_duo = t["id"] == "duo"
     prices_html = duo_table() if is_duo else price_table([t], caption=f'Prijzen {t["name"]}', link=False)
-    price_note = "Prijs voor twee personen samen." if is_duo else "Prijs per persoon. Onder elke prijs staat de prijs voor twee personen samen (duo)."
-    faq_items = [price_faq(t), (f"Hoe lang duurt een {lname(t['name'])}?", "Je kiest 60, 90 of 120 minuten. Twijfel je? Begin met 60 minuten.")] + [FAQ[i] for i in (0, 4) if i < len(FAQ)]
+    has_duo = bool(t["duo"] and all(t["duo"]))
+    price_note = "Prijs voor twee personen samen." if is_duo else ("Prijs per persoon. Onder elke prijs staat de prijs voor twee personen samen (duo)." if has_duo else "Prijs per persoon.")
+    dur_answer = "Je kiest 60, 90 of 120 minuten. Twijfel je? Begin met 60 minuten."
+    if t["availability"]:
+        dur_answer += f' {t["name"]} is {t["availability"][0].lower() + t["availability"][1:]} te boeken.'
+
+    faq_items = [price_faq(t), (f"Hoe lang duurt een {lname(t['name'])}?", dur_answer)] + [FAQ[i] for i in (0, 4) if i < len(FAQ)]
     service = {
         "@type": "Service",
         "@id": f"{DOMAIN}{path}#service",
@@ -1094,6 +1109,7 @@ def page_treatment(t):
         {breadcrumbs(crumbs)}
         <h1 id="page-title">{t['h1']}</h1>
         <p class="page-lead">{t['lead']}</p>
+        {avail_note(t, "p")}
         {hero_prices(t)}
         <div class="btn-row">
           <a class="btn btn-primary" {book()}>Bekijk vrije tijden {icon('arrow')}</a>
@@ -1151,7 +1167,7 @@ def page_treatment(t):
 def page_massages():
     path = "/massages"
     title = "Massages in Capelle aan den IJssel | Baitan Thai Massage"
-    desc = "Alle massages van Baitan in Capelle aan den IJssel: Thaise massage, aromatherapie, sportmassage, hot stone, body scrub en duo-massage. 60, 90 of 120 minuten."
+    desc = "Alle massages van Baitan in Capelle aan den IJssel: Thaise massage, aromatherapie, sportmassage, hot stone, deep tissue cupping, gua sha en duo-massage. 60, 90 of 120 minuten."
     crumbs = [("Home", "/"), ("Behandelingen", path)]
     itemlist = {
         "@type": "ItemList",
