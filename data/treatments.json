@@ -153,7 +153,22 @@
       }
     ],
     "h1": "Sportmassage in Capelle aan den IJssel",
-    "showPage": true
+    "showPage": true,
+    "more": "## Voor wie is een sportmassage?\n\n- **Sporters**: na hardlopen, fitness, voetbal, padel of fietsen, als je spieren zwaar of vermoeid aanvoelen.\n- **Zwaar of eenzijdig werk**: als je veel tilt, staat of steeds dezelfde beweging maakt.\n- **Lang zitten**: aan een bureau of achter het stuur, met spanning in nek, schouders en onderrug.\n\n## Sportmassage, Thaise massage of deep tissue cupping?\n\n| Massage | Wat je krijgt | 60 min |\n| --- | --- | --- |\n| Sportmassage | Stevig, gericht op je meest belaste spieren | €70 |\n| [Thaise massage](/thaise-massage-capelle-aan-den-ijssel) | Middel tot stevig, met rekken | €65 |\n| [Deep tissue cupping](/deep-tissue-cupping-capelle) | Stevig, met cups (wo, vr, za) | €75 |\n\nTwijfel je? Lees [Thaise massage of sportmassage: welke kies je?](/massagegids/thaise-massage-of-sportmassage) of [massage na het sporten](/massage-na-het-sporten).\n\n## Na de massage\n\nDrink wat water en doe het de rest van de dag rustig aan. Een vermoeid gevoel in je spieren de dag erna kan na een stevige massage voorkomen en trekt meestal snel weg. Na je behandeling kun je in de salon douchen.",
+    "faq": [
+      {
+        "question": "Is een sportmassage pijnlijk?",
+        "answer": "Een sportmassage voelt stevig, maar hoort geen pijn te doen. Je bepaalt zelf de druk en kunt altijd aangeven dat het zachter mag."
+      },
+      {
+        "question": "Kan ik een sportmassage krijgen met een blessure?",
+        "answer": "Overleg eerst met je huisarts of fysiotherapeut en meld je blessure vooraf. Een sportmassage bij Baitan is wellness, geen medische behandeling."
+      },
+      {
+        "question": "Kan ik een sportmassage samen boeken?",
+        "answer": "Ja, een sportmassage is ook als duo-massage te boeken: €140, €205 of €270 voor 60, 90 of 120 minuten met z'n tweeën."
+      }
+    ]
   },
   {
     "id": "hotstone",

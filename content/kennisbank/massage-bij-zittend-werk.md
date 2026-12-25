@@ -18,12 +18,12 @@ Wie de hele dag zit, aan een bureau, achter het stuur of in de kassa, voelt de s
 
 ## Welke massage kies je?
 
-| Massage | Waarom bij zittend werk | Druk | Prijs vanaf (60 min) |
-| --- | --- | --- | --- |
-| [Sportmassage](/sportmassage-capelle) | Stevig, gericht op zwaar belaste spieren | Stevig | €70 |
-| [Thaise massage](/thaise-massage-capelle-aan-den-ijssel) | Rekken en diepe spierbewerking, voor een losser gevoel | Middel tot stevig | €65 |
-| [Deep tissue cupping](/deep-tissue-cupping-capelle) | Diepe massage met cups, voor vaste spanning | Stevig | €75 |
-| [Aromatherapie-massage](/aromatherapie-massage-capelle) | Rustiger, als je vooral wilt ontspannen | Zacht tot middel | €65 |
+| Massage | Waarom bij zittend werk | 60 min |
+| --- | --- | --- |
+| [Sportmassage](/sportmassage-capelle) | Stevig, gericht op zwaar belaste spieren | €70 |
+| [Thaise massage](/thaise-massage-capelle-aan-den-ijssel) | Rekken en diepe spierbewerking | €65 |
+| [Deep tissue cupping](/deep-tissue-cupping-capelle) | Diepe massage met cups | €75 |
+| [Aromatherapie-massage](/aromatherapie-massage-capelle) | Rustiger, als je vooral wilt ontspannen | €65 |
 
 ## Waar zit de spanning bij zittend werk?
 
