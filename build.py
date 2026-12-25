@@ -873,6 +873,15 @@ def faq_schema(items):
 
 
 # ---------------------------------------------------------------- pages
+def home_summary():
+    names = [lname(t["name"]) for t in TREATMENTS if t["id"] != "duo"]
+    lijst = ", ".join(names[:-1]) + " en " + names[-1] if len(names) > 1 else "".join(names)
+    vanaf = min(min(t["solo"]) for t in TREATMENTS if t.get("solo"))
+    return (f"Baitan Thai Massage is een Thaise massagesalon aan het {SITE['street']} in Capelle aan den IJssel (Oostgaarde), "
+            f"vlak bij metrostation De Terp. Je kunt er zeven dagen per week terecht voor {lijst}. De meeste behandelingen kun je ook samen als duo-massage boeken. "
+            f"Een massage van 60 minuten kost vanaf {euro(vanaf)}.")
+
+
 def page_home():
     title = SEO.get("title") or "Thaise massage Capelle aan den IJssel | Baitan Thai Massage"
     desc = SEO.get("description") or ""
@@ -924,7 +933,8 @@ def page_home():
     <div class="wrap">
       <div class="section-head">
         <h2 id="behandelingen-title">Kies je massage</h2>
-        <p>Elke behandeling duurt 60, 90 of 120 minuten. De meeste kun je ook als duo-massage boeken.</p>
+        <p class="home-summary">{E(home_summary())}</p>
+        <p>Elke behandeling duurt 60, 90 of 120 minuten.</p>
       </div>
       {treatment_rows(TREATMENTS)}
     </div>
