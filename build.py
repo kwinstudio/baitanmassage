@@ -86,6 +86,8 @@ for _t in _treat:
         "lead": _t.get("lead") or _t.get("description", ""),
         "body": [p.strip() for p in (_t.get("detailText") or "").split("\n\n") if p.strip()],
         "steps": [(s.get("title", ""), s.get("text", "")) for s in _t.get("steps", [])],
+        "more": _t.get("more", ""),
+        "faq": [(f["question"], f["answer"]) for f in _t.get("faq", [])],
     })
 FAQ = [(f["question"], f["answer"]) for f in _site.get("faq", [])]
 HERO = _site.get("hero", {})
@@ -380,6 +382,7 @@ def footer():
           <li><a href="/massage-voor-stellen">Massage voor stellen</a></li>
           <li><a href="/massage-na-het-sporten">Massage na het sporten</a></li>
           <li><a href="/ontspanningsmassage-capelle">Ontspanningsmassage</a></li>
+          <li><a href="/massage-rotterdam-oost">Vanuit Rotterdam-Oost</a></li>
         </ul>
       </details>
       <div>
@@ -1087,7 +1090,7 @@ def page_treatment(t):
     if t["availability"]:
         dur_answer += f' {t["name"]} is {t["availability"][0].lower() + t["availability"][1:]} te boeken.'
 
-    faq_items = [price_faq(t), (f"Hoe lang duurt een {lname(t['name'])}?", dur_answer)] + [FAQ[i] for i in (0, 4) if i < len(FAQ)]
+    faq_items = t["faq"] + [price_faq(t), (f"Hoe lang duurt een {lname(t['name'])}?", dur_answer)] + [FAQ[i] for i in (0, 4) if i < len(FAQ)]
     service = {
         "@type": "Service",
         "@id": f"{DOMAIN}{path}#service",
@@ -1138,6 +1141,7 @@ def page_treatment(t):
         <h2 id="over-behandeling">Zo verloopt je behandeling</h2>
         {body_p}
         <ol class="steps">{steps}</ol>
+        {md(t["more"])[0] if t["more"] else ""}
       </div>
       <aside class="price-card" id="prijs" aria-labelledby="prijs-title">
         <h2 id="prijs-title" class="price-card-title">Duur en prijs</h2>
@@ -1285,7 +1289,7 @@ def page_contact():
     <div class="wrap">
       {breadcrumbs(crumbs)}
       <h1 id="page-title">Contact en route</h1>
-      <p class="page-lead">Je vindt Baitan aan het Hollandsch Diep in Capelle aan den IJssel. Parkeren is gratis in de directe omgeving. Met de metro stap je uit bij station De Terp.</p>
+      <p class="page-lead">Je vindt Baitan aan het Hollandsch Diep in Capelle aan den IJssel. Parkeren is gratis in de directe omgeving. Met de metro stap je uit bij station De Terp. Kom je uit Rotterdam? Zie <a href="/massage-rotterdam-oost">bereikbaarheid vanuit Rotterdam-Oost</a>.</p>
     </div>
   </section>
   <section class="section section-flush-top">
